@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nand2Tetris | Hack Computer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="brand">
+            <span class="chip">H</span>
+            <div>
+                <h2>Hack Computer</h2>
+                <small>Nand2Tetris Capstone</small>
+            </div>
+        </div>
+
+        <nav>
+            <div class="nav-item">
+                <button onclick="toggleMenu('menuA')">Part A ▾</button>
+                <div class="dropdown" id="menuA">
+                    <a href="#" onclick="showSection('cpu')">CPU</a>
+                    <a href="#" onclick="showSection('memory')">Memory</a>
+                    <a href="#" onclick="showSection('computer')">Computer</a>
+                </div>
+            </div>
+
+            <div class="nav-item">
+                <button onclick="toggleMenu('menuB')">Part B ▾</button>
+                <div class="dropdown" id="menuB">
+                    <a href="#" onclick="showSection('assembler')">Python Assembler</a>
+                    <a href="#" onclick="showSection('programs')">Test Programs</a>
+                    <a href="#" onclick="showSection('errors')">Error Handling</a>
+                </div>
+            </div>
+
+            <div class="nav-item">
+                <button onclick="toggleMenu('menuC')">Part C ▾</button>
+                <div class="dropdown" id="menuC">
+                    <a href="#" onclick="showSection('box')">Box Program</a>
+                    <a href="#" onclick="showSection('output')">Screen Output</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="dashboard">
+        <section class="welcome">
+            <div>
+                <p class="eyebrow">PROJECT CONTROL PANEL</p>
+                <h1>Hack Computer Interface</h1>
+                <p>Explore the hardware, assembler and screen output.</p>
+            </div>
+            <div class="status">● SYSTEM READY</div>
+        </section>
+
+        <section class="stats">
+            <article class="stat-card">
+                <span>PART A</span>
+                <h2>Hardware</h2>
+                <p>CPU · Memory · Computer</p>
+            </article>
+            <article class="stat-card">
+                <span>PART B</span>
+                <h2>Assembler</h2>
+                <p>Two-pass Python assembler</p>
+            </article>
+            <article class="stat-card">
+                <span>PART C</span>
+                <h2>Box Program</h2>
+                <p>16 × 20 pixel rectangle</p>
+            </article>
+        </section>
+
+        <section class="workspace">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">PART C · LIVE VISUAL DEMO</p>
+                    <h2>Hack Screen</h2>
+                </div>
+                <span class="screen-status" id="screenStatus">WAITING FOR INPUT</span>
+            </div>
+
+            <div class="screen-frame">
+                <canvas id="hackScreen" width="512" height="256"></canvas>
+            </div>
+
+            <div class="controls">
+                <button id="drawButton">Hold to Draw</button>
+                <button id="resetButton" class="secondary">Reset Screen</button>
+            </div>
+
+            <p class="hint">Hold a keyboard key or the Draw button to display the rectangle. Release to erase it.</p>
+        </section>
+
+        <section class="details" id="details">
+            <p class="eyebrow">PROJECT INFORMATION</p>
+            <h2 id="detailTitle">Welcome to the Hack Computer</h2>
+            <p id="detailText">Select Part A, Part B or Part C from the top toolbar to explore your project.</p>
+        </section>
+
+        <footer>
+            <p>Nand2Tetris Capstone · Hack Computer Project</p>
+            <p>Roll Number: 2501730388</p>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
