@@ -4,110 +4,149 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nand2Tetris | Hack Computer</title>
+    <title>Hack Computer - Box Drawing Simulator</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="dashboard">
 
-    <header class="topbar">
-        <div class="brand">
-            <span class="chip">H</span>
-            <div>
-                <h2>Hack Computer</h2>
-                <small>Nand2Tetris Capstone</small>
-            </div>
+    <header>
+        <h1>💻 Hack Computer Screen Simulator</h1>
+        <div class="student-info">
+            <span>Student: Tulip Dahiya</span>
+            <span>Roll: 2501730388</span>
+            <span>K = 88</span>
+            <span>Target Row: 88</span>
+            <span>16px Wide | 20 Rows High</span>
         </div>
-
-        <nav>
-            <div class="nav-item">
-                <button onclick="toggleMenu('menuA')">Part A ▾</button>
-                <div class="dropdown" id="menuA">
-                    <a href="#" onclick="showSection('cpu')">CPU</a>
-                    <a href="#" onclick="showSection('memory')">Memory</a>
-                    <a href="#" onclick="showSection('computer')">Computer</a>
-                </div>
-            </div>
-
-            <div class="nav-item">
-                <button onclick="toggleMenu('menuB')">Part B ▾</button>
-                <div class="dropdown" id="menuB">
-                    <a href="#" onclick="showSection('assembler')">Python Assembler</a>
-                    <a href="#" onclick="showSection('programs')">Test Programs</a>
-                    <a href="#" onclick="showSection('errors')">Error Handling</a>
-                </div>
-            </div>
-
-            <div class="nav-item">
-                <button onclick="toggleMenu('menuC')">Part C ▾</button>
-                <div class="dropdown" id="menuC">
-                    <a href="#" onclick="showSection('box')">Box Program</a>
-                    <a href="#" onclick="showSection('output')">Screen Output</a>
-                </div>
-            </div>
-        </nav>
     </header>
 
-    <main class="dashboard">
-        <section class="welcome">
-            <div>
-                <p class="eyebrow">PROJECT CONTROL PANEL</p>
-                <h1>Hack Computer Interface</h1>
-                <p>Explore the hardware, assembler and screen output.</p>
-            </div>
-            <div class="status">● SYSTEM READY</div>
-        </section>
+    <main class="main-layout">
 
-        <section class="stats">
-            <article class="stat-card">
-                <span>PART A</span>
-                <h2>Hardware</h2>
-                <p>CPU · Memory · Computer</p>
-            </article>
-            <article class="stat-card">
-                <span>PART B</span>
-                <h2>Assembler</h2>
-                <p>Two-pass Python assembler</p>
-            </article>
-            <article class="stat-card">
-                <span>PART C</span>
-                <h2>Box Program</h2>
-                <p>16 × 20 pixel rectangle</p>
-            </article>
-        </section>
+        <section class="simulator-panel">
+            <h2>Hack Computer Display</h2>
 
-        <section class="workspace">
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow">PART C · LIVE VISUAL DEMO</p>
-                    <h2>Hack Screen</h2>
-                </div>
-                <span class="screen-status" id="screenStatus">WAITING FOR INPUT</span>
-            </div>
-
-            <div class="screen-frame">
+            <div class="screen-container">
                 <canvas id="hackScreen" width="512" height="256"></canvas>
             </div>
 
-            <div class="controls">
-                <button id="drawButton">Hold to Draw</button>
-                <button id="resetButton" class="secondary">Reset Screen</button>
+            <div class="control-buttons">
+                <button id="runButton">▶ Run</button>
+                <button id="pauseButton">⏸ Pause</button>
+                <button id="stepButton">⏭ Step</button>
+                <button id="resetButton">↻ Reset</button>
             </div>
 
-            <p class="hint">Hold a keyboard key or the Draw button to display the rectangle. Release to erase it.</p>
+            <button id="holdButton" class="hold-btn">
+                Hold Down Key (Or Press Any Key)
+            </button>
+
+            <div class="control-buttons">
+                <button id="lockButton">🔒 Lock Box Drawn (L)</button>
+            </div>
+
+            <div class="instructions">
+                <h3>Controls & Keyboard Shortcuts</h3>
+                <ul>
+                    <li>Hold any key: Send keyboard input to Hack RAM.</li>
+                    <li>Release key: Clear keyboard input.</li>
+                    <li>Run: Execute the Hack program.</li>
+                    <li>Pause: Pause execution.</li>
+                    <li>Step: Execute one instruction.</li>
+                    <li>Reset: Reset the CPU and memory.</li>
+                    <li>P: Pause / Resume.</li>
+                    <li>L: Lock / Unlock controls.</li>
+                </ul>
+            </div>
         </section>
 
-        <section class="details" id="details">
-            <p class="eyebrow">PROJECT INFORMATION</p>
-            <h2 id="detailTitle">Welcome to the Hack Computer</h2>
-            <p id="detailText">Select Part A, Part B or Part C from the top toolbar to explore your project.</p>
-        </section>
+        <section class="diagnostics">
+            <h2>Live Emulator Diagnostics</h2>
 
-        <footer>
-            <p>Nand2Tetris Capstone · Hack Computer Project</p>
-            <p>Roll Number: 2501730388</p>
-        </footer>
+            <div class="diagnostic-row">
+                <span>Simulator Status:</span>
+                <strong id="status">Ready</strong>
+            </div>
+            <div class="diagnostic-row">
+                <span>Keyboard RAM [24576]:</span>
+                <strong id="keyboard">0 (Released)</strong>
+            </div>
+            <div class="diagnostic-row">
+                <span>Box State:</span>
+                <strong id="boxState">Cleared (White)</strong>
+            </div>
+            <div class="diagnostic-row">
+                <span>Key Lock:</span>
+                <strong id="keyLock">Unlocked</strong>
+            </div>
+            <div class="diagnostic-row">
+                <span>Start Screen Address:</span>
+                <strong id="startAddress">19200</strong>
+            </div>
+            <div class="diagnostic-row">
+                <span>Last Row Address:</span>
+                <strong id="endAddress">19808</strong>
+            </div>
+            <div class="diagnostic-row">
+                <span>Box Dimensions:</span>
+                <strong>16px × 20 rows</strong>
+            </div>
+            <div class="diagnostic-row">
+                <span>Input Events:</span>
+                <strong id="cycles">0</strong>
+            </div>
+            <div class="diagnostic-row">
+                <span>D Register:</span>
+                <strong id="dRegister">0</strong>
+            </div>
+            <div class="diagnostic-row">
+                <span>A Register:</span>
+                <strong id="aRegister">0</strong>
+            </div>
+            <div class="diagnostic-row">
+                <span>PC (Program Counter):</span>
+                <strong id="pcRegister">0</strong>
+            </div>
+            <div class="diagnostic-row">
+                <span>CPU Instructions Executed:</span>
+                <strong id="cpuCycles">0</strong>
+            </div>
+            <div class="diagnostic-row">
+                <span>ALU Output:</span>
+                <strong id="aluOutput">0</strong>
+            </div>
+            <div class="diagnostic-row">
+                <span>RAM Address:</span>
+                <strong id="ramAddress">0</strong>
+            </div>
+        </section>
     </main>
 
-    <script src="script.js"></script>
+    <section class="calculations">
+        <h2>📐 Personal Parameter Calculations (K = 88)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Parameter</th>
+                    <th>Formula</th>
+                    <th>Value</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Roll Number</td><td>Last two digits</td><td>88</td></tr>
+                <tr><td>Target Row</td><td>K</td><td>88</td></tr>
+                <tr><td>Words Per Row</td><td>512 / 16</td><td>32</td></tr>
+                <tr><td>Starting Address</td><td>16384 + (88 × 32)</td><td>19200</td></tr>
+                <tr><td>Box Width</td><td>1 × 16</td><td>16 pixels</td></tr>
+                <tr><td>Box Height</td><td>Given</td><td>20 rows</td></tr>
+                <tr><td>Last Row</td><td>88 + 20 - 1</td><td>107</td></tr>
+                <tr><td>Last Row Address</td><td>19200 + (19 × 32)</td><td>19808</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+</div>
+
+<script src="script.js"></script>
 </body>
 </html>
